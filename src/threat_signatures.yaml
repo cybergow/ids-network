@@ -1,0 +1,132 @@
+# Threat Signature Database
+# Custom malware and attack pattern signatures for IDS detection
+# Format: YAML for better readability and maintainability
+
+signatures:
+  # Backdoor Trojan Signatures
+  - id: "THREAT-001"
+    name: "Dagger Backdoor Communication"
+    severity: "critical"
+    category: "backdoor"
+    protocol: "tcp"
+    source_port: 2589
+    destination_port: "any"
+    patterns:
+      - "\x02\x00\x00\x00\x06\x00\x00\x00Drives\x24\x00"
+    match_depth: 16
+    description: "Detects Dagger backdoor trojan communication pattern"
+    
+  - id: "THREAT-002"
+    name: "QAZ Worm Login Access"
+    severity: "critical"
+    category: "worm"
+    protocol: "tcp"
+    source_port: "any"
+    destination_port: 7597
+    patterns:
+      - "qazwsx.hsq"
+    description: "QAZ worm attempting client login access"
+    
+  - id: "THREAT-003"
+    name: "NetBus Remote Access Tool"
+    severity: "high"
+    category: "rat"
+    protocol: "tcp"
+    source_port: "any"
+    destination_port: "12345-12346"
+    patterns:
+      - "GetInfo\x0D"
+    description: "NetBus RAT information gathering command"
+    
+  - id: "THREAT-004"
+    name: "NetBus Pro Connection"
+    severity: "high"
+    category: "rat"
+    protocol: "tcp"
+    source_port: 20034
+    destination_port: "any"
+    patterns:
+      - "BN\x10\x00\x02\x00"
+      - "\x05\x00"
+    match_depth: [6, 2]
+    match_offset: [null, 8]
+    description: "NetBus Pro 2.0 established connection signature"
+    
+  - id: "THREAT-005"
+    name: "Infector Trojan Beacon"
+    severity: "high"
+    category: "trojan"
+    protocol: "tcp"
+    source_port: "any"
+    destination_port: "any"
+    patterns:
+      - "WHATISIT"
+    match_depth: 9
+    case_sensitive: false
+    description: "Infector 1.x trojan beacon pattern"
+    
+  - id: "THREAT-006"
+    name: "Satan's Backdoor Shell"
+    severity: "critical"
+    category: "backdoor"
+    protocol: "tcp"
+    source_port: 666
+    destination_port: "any"
+    patterns:
+      - "Remote: "
+      - "You are connected to me.\x0D\x0ARemote: Ready for commands"
+    match_depth: [11, null]
+    case_sensitive: false
+    description: "Satan's Backdoor remote shell access detected"
+
+  # Custom Malware Signatures
+  - id: "THREAT-007"
+    name: "SMB EternalBlue Exploit"
+    severity: "critical"
+    category: "exploit"
+    protocol: "tcp"
+    destination_port: 445
+    patterns:
+      - "\x00\x00\x00\xa4\xff\x53\x4d\x42"
+    description: "SMB exploit pattern similar to EternalBlue"
+    
+  - id: "THREAT-008"
+    name: "Shellcode NOP Sled"
+    severity: "high"
+    category: "exploit"
+    protocol: "tcp"
+    destination_port: "any"
+    patterns:
+      - "\x90\x90\x90\x90\x90\x90\x90\x90"
+    description: "NOP sled indicating potential shellcode injection"
+    
+  - id: "THREAT-009"
+    name: "Reverse Shell Command"
+    severity: "critical"
+    category: "backdoor"
+    protocol: "tcp"
+    destination_port: "any"
+    patterns:
+      - "/bin/sh"
+      - "nc -e"
+      - "bash -i"
+    case_sensitive: false
+    description: "Reverse shell command execution attempt"
+    
+  - id: "THREAT-010"
+    name: "Ransomware File Extension"
+    severity: "critical"
+    category: "ransomware"
+    protocol: "tcp"
+    destination_port: 445
+    patterns:
+      - ".encrypted"
+      - ".locked"
+      - ".crypto"
+    case_sensitive: false
+    description: "Ransomware file encryption activity"
+
+# Metadata
+version: "2.0"
+last_updated: "2025-11-05"
+total_signatures: 10
